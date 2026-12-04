@@ -1,6 +1,6 @@
 # Claude Code Wrapped 2026
 
-My year in Claude Code, replayed as one long transcript.
+My year in Claude Code as a tap through story, in Claude colors.
 
 **Live page:** https://joymadhu49.github.io/claude-code-wrapped/
 
@@ -13,6 +13,8 @@ My year in Claude Code, replayed as one long transcript.
 - 53.2 billion tokens across 16 models
 - 110,289 tool calls, mostly shell, with ssh on top
 - A persona at the end: Night Shift Operator
+
+Tap or use the arrow keys to move, hold to pause. Add `#share` to the address for a clean still of the last slide.
 
 ## Where the numbers come from
 

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Wrapped 2026</title>
+<meta name="description" content="A year of Claude Code in numbers. 13,778 prompts, 270 active days, 53.2 billion tokens.">
+<meta property="og:title" content="Claude Code Wrapped 2026">
+<meta property="og:description" content="13,778 prompts, 270 active days, 53.2 billion tokens. Peak hour 11 PM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joymadhu49.github.io/claude-code-wrapped/">
+<meta property="og:image" content="https://joymadhu49.github.io/claude-code-wrapped/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@zx_joy_">
+<meta name="twitter:image" content="https://joymadhu49.github.io/claude-code-wrapped/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the year replayed as one Claude Code transcript. Every chapter is a tool call, every stat is its result. One dark world, one clay accent. */
+:root{
+  color-scheme: dark;
+  --ink:#0f0e0d;
+  --panel:#181614;
+  --line:#2b2724;
+  --bone:#ede7dd;
+  --mute:#91897e;
+  --clay:#d97757;
+  --sand:#cbb999;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.mute{color:var(--mute)}
+.clay{color:var(--clay)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--mono);font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line)}
+.bar b{color:var(--bone);font-weight:500}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.prompt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:var(--mono);font-size:15px;background:var(--panel);max-width:520px}
+.prompt .gt{color:var(--mute)}
+.cursor{display:inline-block;width:9px;height:18px;background:var(--clay);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(84px,19vw,232px);line-height:.86;letter-spacing:-.045em;margin:44px 0 0 -.04em;font-variation-settings:"opsz" 96}
+.hero .sub{font-family:var(--display);font-weight:500;font-size:clamp(22px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin-top:18px;max-width:18ch;text-wrap:balance}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{padding:18px 20px 18px 0}
+.strip div+div{padding-left:20px;border-left:1px solid var(--line)}
+.strip .v{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.6vw,38px);letter-spacing:-.03em;line-height:1}
+.strip .k{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:8px}
+
+/* chapters */
+section.ch{padding:72px 0;border-top:1px solid var(--line)}
+.call{font-family:var(--mono);font-size:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.call .dot{width:9px;height:9px;border-radius:50%;background:var(--clay);display:inline-block;flex:none;transform:translateY(-1px)}
+.call .fn{color:var(--bone);font-weight:500}
+.call .arg{color:var(--mute)}
+.res{margin:18px 0 0 4px;padding-left:22px;border-left:1px solid var(--line);position:relative}
+.res::before{content:"";position:absolute;left:-1px;top:0;width:12px;height:14px;border-left:1px solid var(--mute);border-bottom:1px solid var(--mute);border-bottom-left-radius:4px;background:var(--ink)}
+.res>.inner{padding-left:6px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5.2vw,60px);line-height:1;letter-spacing:-.035em;text-wrap:balance;max-width:20ch;padding-top:26px}
+h2 em{font-style:normal;color:var(--clay)}
+.lede{color:var(--mute);max-width:62ch;margin-top:16px;font-size:17px}
+.lede b{color:var(--bone);font-weight:500}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:40px;align-items:start}
+.grid2>*{min-width:0}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(64px,12vw,148px);line-height:.88;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+.label{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.facts>div{padding:20px 20px 0 0}
+.facts>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts .v{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;line-height:1}
+.facts .k{font-size:14px;color:var(--mute);margin-top:8px;max-width:26ch}
+
+/* heatmap */
+.heat-scroll{overflow-x:auto;margin-top:40px;padding-bottom:6px}
+.heat{display:grid;grid-template-rows:auto repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(14px,1fr);gap:4px;min-width:760px}
+.heat .m{font-family:var(--mono);font-size:11px;color:var(--mute);height:18px;white-space:nowrap;overflow:visible}
+.heat i{display:block;aspect-ratio:1;border-radius:3px;background:var(--panel)}
+.heat i.l1{background:#3a2a23}.heat i.l2{background:#6b3f30}.heat i.l3{background:#a35a41}.heat i.l4{background:var(--clay)}.heat i.l5{background:#f4c9b4}
+.heat i.x{background:transparent}
+.legend{display:flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.legend i{width:12px;height:12px;border-radius:3px;display:block}
+
+/* bars */
+.rows{display:grid;gap:12px;margin-top:8px}
+.row{display:grid;grid-template-columns:132px 1fr 64px;gap:14px;align-items:center;font-size:14px}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{height:10px;background:var(--panel);border-radius:2px;overflow:hidden}
+.row .t span{display:block;height:100%;background:var(--sand);border-radius:2px;transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.row.top .t span{background:var(--clay)}
+.row .c{font-family:var(--mono);font-size:12.5px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.pre .t span,.pre.mix span{transform:scaleX(0)}
+.rows.wide .row{grid-template-columns:190px 1fr 64px}
+
+/* clock */
+.clock{display:flex;align-items:flex-end;gap:5px;height:200px;margin-top:40px;border-bottom:1px solid var(--line)}
+.clock b{flex:1;background:#4a3a31;border-radius:3px 3px 0 0;min-width:0;transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.clock b.late{background:#a35a41}
+.clock b.peak{background:var(--clay)}
+.clock.pre b{transform:scaleY(.05)}
+.ticks{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px}
+.ticks span{white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.week div{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center}
+.week u{display:block;text-decoration:none;height:56px;border-radius:4px;background:var(--panel);position:relative;overflow:hidden;margin-bottom:8px}
+.week u s{position:absolute;left:0;right:0;bottom:0;background:var(--sand);text-decoration:none}
+.week .hi u s{background:var(--clay)}
+
+/* tool mix */
+.mix{display:flex;height:44px;border-radius:6px;overflow:hidden;margin-top:40px;gap:2px}
+.mix span{display:block;height:100%;transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13.5px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:10px;height:10px;border-radius:2px;display:block}
+.key b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* said */
+.said{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.said span{font-family:var(--mono);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:var(--panel);display:inline-flex;gap:10px;align-items:baseline}
+.said span b{font-weight:500}
+.said span i{font-style:normal;color:var(--mute);font-size:12px}
+.sub3{font-family:var(--mono);font-size:12px;color:var(--mute);margin-bottom:18px}
+
+/* share card */
+.card{max-width:520px;aspect-ratio:4/5;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;margin-top:40px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,119,87,.28),rgba(217,119,87,0))}
+.card .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute);position:relative;z-index:1}
+.card .who{font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,58px);line-height:.92;letter-spacing:-.04em;margin-top:8px}
+.card .cg{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.card .cg .v{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.03em;line-height:1}
+.card .cg .k{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:6px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:44px}
+.spark b{flex:1;background:var(--clay);border-radius:2px 2px 0 0;opacity:.9}
+.hint{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:16px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 64px;font-size:13px;color:var(--mute)}
+footer p{max-width:78ch}
+footer p+p{margin-top:8px}
+
+@media (max-width:760px){
+  .hero{padding:36px 0 48px}
+  section.ch{padding:52px 0}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .strip div:nth-child(4){border-top:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr;gap:36px}
+  .facts{grid-template-columns:1fr}
+  .facts>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
+  .row,.rows.wide .row{grid-template-columns:104px 1fr 56px;gap:10px}
+  .res{padding-left:14px}
+  .clock{height:150px;gap:3px}
+  .ticks{gap:3px}
+  .card{padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <span><b>Claude Code</b> Wrapped</span>
+    <span>@zx_joy_ · Feb 18 to Dec 4, 2026</span>
+  </div>
+
+  <header class="hero">
+    <div class="prompt"><span class="gt">&gt;</span><span>wrap up my year<span class="cursor"></span></span></div>
+    <h1 class="num" data-count="13778">13,778</h1>
+    <p class="sub">prompts sent to Claude Code in 2026.</p>
+    <div class="strip">
+      <div><div class="v num">270</div><div class="k">active days of 290</div></div>
+      <div><div class="v num">2,223</div><div class="k">sessions</div></div>
+      <div><div class="v num">152</div><div class="k">project folders</div></div>
+      <div><div class="v num">53.2B</div><div class="k">tokens moved</div></div>
+    </div>
+  </header>
+
+  <!-- 1 calendar -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Bash</span><span class="arg">(cal 2026)</span></div>
+    <div class="res"><div class="inner">
+      <h2>You showed up <em>77 days in a row</em>.</h2>
+      <p class="lede">From <b>April 21 to July 6</b> there was not a single day without a prompt. Across the whole stretch since February you only skipped 20 days.</p>
+      <div class="heat-scroll"><div class="heat" id="heat"></div></div>
+      <div class="legend"><span>fewer</span><i style="background:var(--panel)"></i><i style="background:#3a2a23"></i><i style="background:#6b3f30"></i><i style="background:#a35a41"></i><i style="background:var(--clay)"></i><i style="background:#f4c9b4"></i><span>more prompts per day</span></div>
+      <div class="facts">
+        <div><div class="v num">472</div><div class="k">prompts on November 12, your loudest day</div></div>
+        <div><div class="v num">3,298</div><div class="k">prompts in November, your biggest month</div></div>
+        <div><div class="v num">53</div><div class="k">prompts on a typical active day</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 2 clock -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Bash</span><span class="arg">(date)</span></div>
+    <div class="res"><div class="inner">
+      <h2>Your peak hour is <em>11 PM</em>.</h2>
+      <p class="lede">One in four prompts landed between <b>10 PM and 2 AM</b> Dhaka time. The only hour you reliably leave Claude alone is 5 AM.</p>
+      <div class="clock" id="clock"></div>
+      <div class="ticks"><span style="grid-column:1">12 AM</span><span style="grid-column:7">6 AM</span><span style="grid-column:13">12 PM</span><span style="grid-column:19">6 PM</span><span style="grid-column:24;justify-self:end">11 PM</span></div>
+      <div class="grid2">
+        <div>
+          <div class="sub3">prompts by weekday</div>
+          <div class="week" id="week"></div>
+        </div>
+        <div>
+          <p class="lede" style="margin-top:0"><b>Friday</b> is your heaviest day with 2,337 prompts. <b>Monday</b> is the slow start at 1,330. Weekends barely dip, which says a lot.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3 tokens and models -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Read</span><span class="arg">(stats.modelUsage)</span></div>
+    <div class="res"><div class="inner">
+      <h2><em>53.2 billion</em> tokens went through your terminal.</h2>
+      <p class="lede">97 percent of that was cache reads, the same context replayed turn after turn. Claude wrote <b>217 million tokens</b> back to you, roughly 1,800 novels of output, across <b>355,747 messages</b>.</p>
+      <div class="grid2">
+        <div>
+          <div class="sub3">output tokens by model</div>
+          <div class="rows" id="models"></div>
+        </div>
+        <div>
+          <div class="big num">16</div>
+          <p class="lede" style="margin-top:14px">models in one year. You rode every release from <b>Opus 4.6</b> through <b>Opus 5.5</b> and all three Fables, and still found time to route Gemma 4, GPT 5.6 Sol and Muse Spark through the same CLI.</p>
+          <p class="lede"><b>Opus 5.5</b> did a third of all the writing.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 4 tools -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Grep</span><span class="arg">("tool_use")</span></div>
+    <div class="res"><div class="inner">
+      <h2>Claude ran <em>110,289</em> tools for you.</h2>
+      <p class="lede">Nearly three in four were shell commands. The rest was browsing, reading, writing and searching.</p>
+      <div class="mix" id="mix"></div>
+      <div class="key" id="mixkey"></div>
+      <div class="grid2">
+        <div>
+          <div class="sub3">most run shell commands</div>
+          <div class="rows" id="bash"></div>
+        </div>
+        <div>
+          <div class="big num">8,209</div>
+          <p class="lede" style="margin-top:14px">times Claude reached for <b>ssh</b>. More than one in five shell commands ran on another machine. Your MacBook stayed cool and the Mac mini did the work.</p>
+          <div class="facts" style="grid-template-columns:1fr 1fr;margin-top:28px">
+            <div><div class="v num">3,300</div><div class="k">actions in Chrome</div></div>
+            <div><div class="v num">300</div><div class="k">subagents spawned</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 5 code -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Write</span><span class="arg">(1,427 files)</span></div>
+    <div class="res"><div class="inner">
+      <h2><em>217,929 lines</em> written since July.</h2>
+      <p class="lede">Spread over <b>1,427 files</b> and <b>172 commits</b>. Swift, Python, TypeScript, Rust and Solidity all shipped from the same chair.</p>
+      <div class="grid2">
+        <div>
+          <div class="sub3">files written or edited, by type</div>
+          <div class="rows" id="ext"></div>
+        </div>
+        <div>
+          <p class="lede" style="margin-top:0">The top spot goes to <b>Markdown</b>. Notes, skills and memory files beat every programming language, which is what happens when your agents write documentation for each other.</p>
+          <p class="lede">Among real code, <b>Swift</b> wins. All those menu bar apps add up.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 6 projects -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Bash</span><span class="arg">(ls ~/Projects)</span></div>
+    <div class="res"><div class="inner">
+      <h2>You opened Claude in <em>152 folders</em>.</h2>
+      <p class="lede">It started on February 18 with a single folder. Ten months later <b>one project</b> had taken a quarter of everything you typed.</p>
+      <div class="grid2">
+        <div>
+          <div class="sub3">prompts by folder</div>
+          <div class="rows wide" id="proj"></div>
+        </div>
+        <div>
+          <div class="label">top project</div>
+          <div class="big num" style="margin-top:10px">3,528</div>
+          <p class="lede" style="margin-top:16px">prompts went to a single project, along with <b>17.3 million</b> output tokens, nearly three times the runner up. Your home folder technically ranks first, but that is just where you think out loud.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 7 habits -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Bash</span><span class="arg">(history)</span></div>
+    <div class="res"><div class="inner">
+      <h2>You checked <em>/usage</em> 830 times.</h2>
+      <p class="lede">That is three times every active day. You also typed <b>218,278 words</b> of instructions, about two and a half novels, with a longest single prompt of 286 words.</p>
+      <div class="grid2">
+        <div>
+          <div class="sub3">slash commands</div>
+          <div class="rows" id="slash"></div>
+        </div>
+        <div>
+          <div class="sub3">shortest things you said, most often</div>
+          <div class="said" id="said"></div>
+          <p class="lede" style="font-size:14px">We are fairly sure "sand" was meant to be "send".</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 8 persona -->
+  <section class="ch">
+    <div class="call"><span class="dot"></span><span class="fn">Agent</span><span class="arg">(summarize the year)</span></div>
+    <div class="res"><div class="inner">
+      <h2>You are the <em>Night Shift Operator</em>.</h2>
+      <p class="lede">Peak hour 11 PM. A quarter of your prompts after 10 PM. Eight thousand commands sent over ssh to a machine in another room while this one stayed quiet. You do not write code so much as run a fleet.</p>
+      <div class="card" id="card">
+        <div>
+          <div class="hd"><span>Claude Code Wrapped</span><span>2026</span></div>
+          <div class="label" style="margin-top:28px">@zx_joy_</div>
+          <div class="who">Night Shift<br>Operator</div>
+        </div>
+        <div class="spark" id="spark"></div>
+        <div class="cg">
+          <div><div class="v num">13,778</div><div class="k">prompts</div></div>
+          <div><div class="v num">270</div><div class="k">active days</div></div>
+          <div><div class="v num">77 days</div><div class="k">longest streak</div></div>
+          <div><div class="v num">53.2B</div><div class="k">tokens</div></div>
+          <div><div class="v">Opus 5.5</div><div class="k">top model</div></div>
+          <div><div class="v">11 PM</div><div class="k">peak hour</div></div>
+        </div>
+      </div>
+      <div class="hint">Screenshot the card to share it.</div>
+    </div></div>
+  </section>
+
+  <footer>
+    <p>Where the numbers come from. Prompts, sessions, folders, the calendar and the clock are read from history.jsonl, February 18 to December 4, in Dhaka time. Tokens, messages and the tool total come from the Claude Code stats cache, which starts March 19 and has no June data.</p>
+    <p>The tool mix, shell commands, lines, files and commits are counted from session logs still on disk, July 6 onward, so they undercount the full year. Novel comparisons assume 90,000 words per novel and are rough.</p>
+  </footer>
+</div>
+
+<script>
+const D={
+daily:[["2026-02-18",51],["2026-02-20",23],["2026-03-03",50],["2026-03-04",36],["2026-03-06",60],["2026-03-07",14],["2026-03-08",48],["2026-03-09",18],["2026-03-10",7],["2026-03-12",14],["2026-03-13",29],["2026-03-14",25],["2026-03-15",71],["2026-03-16",86],["2026-03-17",148],["2026-03-18",60],["2026-03-19",14],["2026-03-20",64],["2026-03-21",11],["2026-03-22",27],["2026-03-24",41],["2026-03-25",62],["2026-03-26",13],["2026-03-27",52],["2026-03-29",18],["2026-03-30",20],["2026-03-31",58],["2026-04-01",36],["2026-04-02",15],["2026-04-03",9],["2026-04-04",20],["2026-04-05",36],["2026-04-06",23],["2026-04-07",9],["2026-04-08",47],["2026-04-09",36],["2026-04-10",14],["2026-04-11",2],["2026-04-12",13],["2026-04-14",11],["2026-04-15",7],["2026-04-16",3],["2026-04-17",33],["2026-04-18",46],["2026-04-19",24],["2026-04-21",1],["2026-04-22",71],["2026-04-23",60],["2026-04-24",83],["2026-04-25",143],["2026-04-26",98],["2026-04-27",48],["2026-04-28",141],["2026-04-29",50],["2026-04-30",49],["2026-05-01",26],["2026-05-02",15],["2026-05-03",24],["2026-05-04",36],["2026-05-05",71],["2026-05-06",31],["2026-05-07",30],["2026-05-08",6],["2026-05-09",64],["2026-05-10",60],["2026-05-11",3],["2026-05-12",48],["2026-05-13",36],["2026-05-14",61],["2026-05-15",97],["2026-05-16",91],["2026-05-17",117],["2026-05-18",66],["2026-05-19",90],["2026-05-20",82],["2026-05-21",72],["2026-05-22",175],["2026-05-23",41],["2026-05-24",63],["2026-05-25",63],["2026-05-26",23],["2026-05-27",42],["2026-05-28",76],["2026-05-29",81],["2026-05-30",136],["2026-05-31",60],["2026-06-01",69],["2026-06-02",65],["2026-06-03",23],["2026-06-04",19],["2026-06-05",5],["2026-06-06",24],["2026-06-07",2],["2026-06-08",24],["2026-06-09",135],["2026-06-10",104],["2026-06-11",42],["2026-06-12",58],["2026-06-13",44],["2026-06-14",11],["2026-06-15",23],["2026-06-16",31],["2026-06-17",39],["2026-06-18",43],["2026-06-19",40],["2026-06-20",53],["2026-06-21",66],["2026-06-22",22],["2026-06-23",37],["2026-06-24",30],["2026-06-25",38],["2026-06-26",55],["2026-06-27",24],["2026-06-28",14],["2026-06-29",15],["2026-06-30",17],["2026-07-01",11],["2026-07-02",12],["2026-07-03",9],["2026-07-04",2],["2026-07-05",1],["2026-07-06",12],["2026-07-08",2],["2026-07-09",36],["2026-07-11",23],["2026-07-12",20],["2026-07-13",32],["2026-07-14",20],["2026-07-15",24],["2026-07-16",9],["2026-07-17",9],["2026-07-18",32],["2026-07-19",2],["2026-07-20",5],["2026-07-21",10],["2026-07-22",7],["2026-07-23",60],["2026-07-24",39],["2026-07-25",60],["2026-07-26",36],["2026-07-27",11],["2026-07-28",23],["2026-07-29",11],["2026-07-30",11],["2026-07-31",40],["2026-08-01",35],["2026-08-02",37],["2026-08-03",54],["2026-08-04",29],["2026-08-05",17],["2026-08-06",55],["2026-08-07",31],["2026-08-08",37],["2026-08-09",1],["2026-08-10",15],["2026-08-11",36],["2026-08-12",67],["2026-08-13",35],["2026-08-14",8],["2026-08-15",33],["2026-08-17",3],["2026-08-18",29],["2026-08-19",31],["2026-08-20",46],["2026-08-21",47],["2026-08-22",14],["2026-08-23",54],["2026-08-24",34],["2026-08-25",61],["2026-08-26",37],["2026-08-27",25],["2026-08-28",33],["2026-08-29",22],["2026-08-30",26],["2026-08-31",69],["2026-09-01",40],["2026-09-02",79],["2026-09-03",30],["2026-09-04",25],["2026-09-05",51],["2026-09-06",42],["2026-09-07",19],["2026-09-08",44],["2026-09-11",34],["2026-09-12",20],["2026-09-13",14],["2026-09-14",55],["2026-09-15",24],["2026-09-16",136],["2026-09-17",43],["2026-09-18",17],["2026-09-21",5],["2026-09-22",29],["2026-09-23",151],["2026-09-24",145],["2026-09-25",60],["2026-09-26",72],["2026-09-27",24],["2026-09-28",24],["2026-09-29",39],["2026-09-30",38],["2026-10-01",19],["2026-10-02",15],["2026-10-03",3],["2026-10-04",9],["2026-10-05",26],["2026-10-06",50],["2026-10-07",41],["2026-10-08",61],["2026-10-09",96],["2026-10-10",36],["2026-10-11",69],["2026-10-12",65],["2026-10-13",38],["2026-10-14",2],["2026-10-15",53],["2026-10-16",90],["2026-10-17",40],["2026-10-18",60],["2026-10-19",14],["2026-10-20",31],["2026-10-21",67],["2026-10-22",123],["2026-10-23",266],["2026-10-24",144],["2026-10-25",87],["2026-10-26",77],["2026-10-27",133],["2026-10-28",122],["2026-10-29",82],["2026-10-30",91],["2026-10-31",108],["2026-11-01",136],["2026-11-02",68],["2026-11-03",84],["2026-11-04",153],["2026-11-05",180],["2026-11-06",40],["2026-11-07",181],["2026-11-08",146],["2026-11-09",156],["2026-11-10",287],["2026-11-11",274],["2026-11-12",472],["2026-11-13",378],["2026-11-14",376],["2026-11-15",246],["2026-11-16",70],["2026-11-17",1],["2026-11-19",3],["2026-11-24",19],["2026-11-25",7],["2026-11-26",7],["2026-11-27",11],["2026-11-29",3],["2026-12-02",58],["2026-12-03",60],["2026-12-04",88]],
+hours:[897,672,327,178,105,73,109,194,380,369,447,608,809,739,710,679,578,580,734,823,791,913,1007,1056],
+week:[["Mon",1330],["Tue",2010],["Wed",2142],["Thu",2152],["Fri",2337],["Sat",2042],["Sun",1765]],
+months:[74,1046,1128,1886,1172,569,1021,1260,2118,3298,206],
+models:[["Opus 5.5",70985351],["Fable 5",38925693],["Opus 5",26692850],["Opus 4.7",23722239],["Fable 5.2",22146701],["Fable 5.1",21257895],["Opus 4.6",4403726],["Sonnet 5.5",3757012],["Opus 4.8",3563827]],
+mix:[["Shell",37535,"#d97757"],["Browser and MCP",4887,"#cbb999"],["Read",3281,"#a35a41"],["Write and Edit",2229,"#8a7f6d"],["Web search and fetch",1284,"#6b3f30"],["Everything else",2256,"#3a342f"]],
+bash:[["ssh",8209],["python3",4110],["cat",3651],["grep",2550],["sed",2093],["ls",940],["curl",641],["cast",246],["git",214]],
+ext:[["Markdown",392],["Swift",362],["Python",312],["TSX",269],["Rust",154],["TypeScript",147],["JavaScript",174],["Shell",82],["HTML",66],["Solidity",35]],
+proj:[["~ (home)",4247],["Project 1",3528],["Project 2",853],["Project 3",366],["Project 4",215],["Project 5",197],["Project 6",184],["Project 7",184],["Project 8",174],["Project 9",136]],
+slash:[["/usage",830],["/resume",426],["/model",244],["/login",102],["/status",87],["/effort",52],["/goal",40]],
+said:[["?",66],["sand",51],["yes",43],["ck",41],["continue",33],["done",31],["hello",24],["do",24],["??",20],["yes do",14],["do fast",8]]
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':fmt(n);
+
+// heatmap
+(function(){
+  const map=new Map(D.daily);const el=$('heat');
+  const start=new Date(Date.UTC(2026,1,15)),end=new Date(Date.UTC(2026,11,5));
+  const lvl=v=>!v?0:v<=20?1:v<=50?2:v<=100?3:v<=200?4:5;
+  const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let html='',last=-1;
+  for(let d=new Date(start);d<=end;){
+    let col='',label='';
+    for(let i=0;i<7;i++){
+      const k=d.toISOString().slice(0,10),v=map.get(k)||0;
+      const inRange=k>='2026-02-18'&&k<='2026-12-04';
+      if(d.getUTCDate()<=7&&d.getUTCMonth()!==last&&i===0){label=mn[d.getUTCMonth()];last=d.getUTCMonth()}
+      col+=inRange?`<i class="l${lvl(v)}" title="${mn[d.getUTCMonth()]} ${d.getUTCDate()}: ${v} prompts"></i>`:'<i class="x"></i>';
+      d.setUTCDate(d.getUTCDate()+1);
+    }
+    html+=`<span class="m">${label}</span>`+col;
+  }
+  el.innerHTML=html;
+})();
+
+// clock
+(function(){
+  const mx=Math.max(...D.hours);
+  $('clock').innerHTML=D.hours.map((v,h)=>{
+    const c=v===mx?'peak':(h>=22||h<=1)?'late':'';
+    const hr=(h%12||12)+(h<12?' AM':' PM');
+    return `<b class="${c}" style="height:${(v/mx*100).toFixed(1)}%" title="${hr}: ${fmt(v)} prompts"></b>`}).join('');
+  const wm=Math.max(...D.week.map(w=>w[1]));
+  $('week').innerHTML=D.week.map(([n,v])=>`<div class="${v===wm?'hi':''}"><u title="${n}: ${fmt(v)}"><s style="height:${(v/wm*100).toFixed(0)}%"></s></u>${n}</div>`).join('');
+})();
+
+function rows(id,data,f){
+  const mx=Math.max(...data.map(d=>d[1]));
+  $(id).innerHTML=data.map(([n,v],i)=>`<div class="row${v===mx?' top':''}"><span class="n${id==='bash'||id==='slash'||id==='proj'?' mono':''}" title="${n}">${n}</span><span class="t"><span style="width:${Math.max(1.5,v/mx*100).toFixed(1)}%"></span></span><span class="c">${(f||fmt)(v)}</span></div>`).join('');
+}
+rows('models',D.models,short);
+rows('bash',D.bash);
+rows('ext',[...D.ext].sort((a,b)=>b[1]-a[1]));
+rows('proj',D.proj);
+rows('slash',D.slash);
+
+// tool mix
+(function(){
+  const tot=D.mix.reduce((a,m)=>a+m[1],0);
+  $('mix').innerHTML=D.mix.map(([n,v,c])=>`<span style="flex:${v};background:${c}" title="${n}: ${fmt(v)}"></span>`).join('');
+  $('mixkey').innerHTML=D.mix.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b>${Math.round(v/tot*100)}%</b></span>`).join('');
+})();
+
+$('said').innerHTML=D.said.map(([t,c])=>`<span><b>${t}</b><i>${c}×</i></span>`).join('');
+(function(){const mx=Math.max(...D.months);$('spark').innerHTML=D.months.map(v=>`<b style="height:${Math.max(4,v/mx*100).toFixed(0)}%"></b>`).join('')})();
+
+// motion: bars grow and the hero number counts up. Resting state is the finished state.
+(function(){
+  const h=document.querySelector('[data-count]');const end=+h.dataset.count;const t0=performance.now();
+  (function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,4);h.textContent=fmt(Math.round(end*(.55+.45*e)));if(p<1)requestAnimationFrame(tick)})(t0);
+  if(!('IntersectionObserver' in window))return;
+  const targets=[...document.querySelectorAll('.rows,.clock,.mix')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.15});
+  targets.forEach(t=>{const r=t.getBoundingClientRect();if(r.top>innerHeight){t.classList.add('pre');io.observe(t)}});
+})();
+</script>
+</body>
+</html>
